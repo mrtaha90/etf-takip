@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ETF Takip">
+<meta name="theme-color" content="#0f1115">
+<title>ETF Takip</title>
+<style>
+:root{
+  --bg:#0f1115;--panel:#161920;--panel2:#1c2029;--line:#262b36;--text:#e6e8ec;--muted:#8a93a6;--accent:#7aa2ff;
+  --up:#3ecf8e;--down:#ff6b6b;--warn:#f5b84b;--chip:#1f2430;--chipOn:#2c3a5c;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html[data-theme="light"]{
+  --bg:#f6f5f1;--panel:#ffffff;--panel2:#f1efe9;--line:#e3e0d8;--text:#1d2129;--muted:#6b7280;--accent:#3559c7;
+  --up:#14945c;--down:#d43c3c;--warn:#b7791f;--chip:#efede7;--chipOn:#dfe6fb;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1500px;margin:0 auto;padding:16px 18px 40px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:20px;margin:0;letter-spacing:.3px}
+h1 span{color:var(--accent)}
+.meta{color:var(--muted);font-size:12.5px}
+.spacer{flex:1}
+.btn{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:6px 11px}
+.btn:hover{border-color:var(--accent)}
+.banner{background:color-mix(in srgb,var(--warn) 16%,transparent);border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);color:var(--text);border-radius:10px;padding:9px 13px;margin-bottom:12px;font-size:13px}
+.banner b{color:var(--warn)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:14px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer}
+.tile .k{font-weight:700}.tile .n{color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .v{font-family:var(--mono);font-size:13px;margin-top:3px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.seg{display:inline-flex;background:var(--chip);border:1px solid var(--line);border-radius:9px;padding:2px}
+.seg button{background:none;border:0;padding:5px 10px;border-radius:7px;color:var(--muted)}
+.seg button.on{background:var(--chipOn);color:var(--text);font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--muted);font-size:13px}
+.chip.on{background:var(--chipOn);color:var(--text);border-color:var(--accent);font-weight:600}
+.chip .c{opacity:.6;margin-left:4px;font-size:11.5px}
+input[type=search]{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:7px 11px;color:var(--text);min-width:200px;outline:none}
+input[type=search]:focus{border-color:var(--accent)}
+select{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:6px 8px;color:var(--text)}
+.label{color:var(--muted);font-size:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tblwrap{overflow:auto;max-height:calc(100vh - 290px);min-height:300px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 9px;white-space:nowrap;text-align:right;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--panel2);color:var(--muted);font-weight:600;font-size:11.5px;letter-spacing:.4px;cursor:pointer;user-select:none;z-index:1}
+th.l,td.l{text-align:left}
+th.sorted{color:var(--text)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--panel2)}
+td.num{font-family:var(--mono)}
+td.tk{font-weight:700}
+td.nm{color:var(--muted);max-width:260px;overflow:hidden;text-overflow:ellipsis}
+td.cat{color:var(--muted);font-size:12px}
+.star{background:none;border:0;color:var(--muted);font-size:15px;padding:0 2px}
+.star.on{color:var(--warn)}
+.up{color:var(--up)}.down{color:var(--down)}.mut{color:var(--muted)}
+.rsi-lo{color:var(--up);font-weight:700}.rsi-hi{color:var(--down);font-weight:700}
+.score{display:inline-block;min-width:34px;padding:1px 6px;border-radius:6px;font-family:var(--mono);font-weight:700}
+.heat{padding:14px}
+.hgroup{margin-bottom:18px}
+.hgroup h3{margin:0 0 8px;font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.4px;text-transform:uppercase}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}
+.hcell{border-radius:8px;padding:8px 9px;cursor:pointer;color:#fff;min-height:62px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.06)}
+.hcell .a{font-weight:700;font-size:13px;display:flex;justify-content:space-between;gap:4px}
+.hcell .b{font-size:11px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hcell .c{font-family:var(--mono);font-size:13px;font-weight:700}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:10;padding:14px}
+.ov.show{display:flex}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:14px;width:min(920px,100%);max-height:94vh;overflow:auto;padding:18px}
+.mhead{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}
+.mhead h2{margin:0;font-size:20px}
+.mhead .sub{color:var(--muted);font-size:13px}
+.mprice{font-family:var(--mono);font-size:20px;text-align:right}
+.chart{width:100%;height:280px;display:block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin-top:12px}
+.stat{background:var(--panel2);border-radius:9px;padding:8px 10px}
+.stat .k{color:var(--muted);font-size:11.5px}.stat .v{font-family:var(--mono);font-size:14px;margin-top:2px}
+.note{color:var(--muted);font-size:12px;margin-top:12px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);align-items:center;margin:6px 0 2px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.hide-sm{}
+@media (max-width:760px){
+  .wrap{padding:12px 10px 30px}
+  .hide-sm{display:none}
+  input[type=search]{min-width:0;flex:1}
+  .tblwrap{max-height:none}
+  td.nm{max-width:130px}
+  .strip{display:flex;overflow-x:auto;scrollbar-width:none}
+  .strip .tile{flex:0 0 118px}
+  #perSeg{overflow-x:auto;max-width:100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>ETF <span>Takip</span></h1>
+    <div class="meta" id="meta">Yükleniyor…</div>
+    <div class="spacer"></div>
+    <button class="btn" id="themeBtn" title="Tema değiştir">Açık tema</button>
+  </header>
+  <div id="banner"></div>
+  <div class="strip" id="strip"></div>
+
+  <div class="bar">
+    <div class="seg" id="viewSeg">
+      <button data-v="table" class="on">Tablo</button>
+      <button data-v="heat">Isı haritası</button>
+    </div>
+    <input type="search" id="q" placeholder="Kod ya da ad ara… (QQQ, Japonya, altın)">
+    <span class="label hide-sm">Isı haritası dönemi</span>
+    <div class="seg" id="perSeg"></div>
+    <div class="spacer"></div>
+    <select id="rsiSel" title="RSI filtresi">
+      <option value="">RSI: Tümü</option>
+      <option value="lo">Aşırı satım (&lt;30)</option>
+      <option value="hi">Aşırı alım (&gt;70)</option>
+    </select>
+    <select id="trendSel" title="Trend filtresi">
+      <option value="">Trend: Tümü</option>
+      <option value="up">200 günlük ort. üstünde</option>
+      <option value="down">200 günlük ort. altında</option>
+    </select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="card" id="main"></div>
+  <div class="note">Getiriler temettü düzeltilmiş kapanışlarla hesaplanır (USD). Veri Yahoo Finance'tan gecikmeli gelir; yatırım tavsiyesi değildir. <b>Puan</b>: 1A, 3A, 6A ve 1Y getirilerinin tüm liste içindeki göreli gücü (0 = en zayıf, 100 = en güçlü).</div>
+</div>
+
+<div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+
+<script>
+const PERIODS=[["1G","1G"],["1H","1H"],["1A","1A"],["3A","3A"],["6A","6A"],["YBB","YBB"],["1Y","1Y"],["3Y","3Y"],["5Y","5Y"]];
+const CATS=["Endeks","Sektör","Alt Sektör","Tema","Faktör","Ülke","Bölge","Emtia & Döviz","Tahvil"];
+const STRIP=["SPY","QQQ","IWM","EEM","GLD","TLT","UUP","IBIT"];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const S={data:null,view:store.get("etf.view","table"),per:store.get("etf.per","1A"),cat:store.get("etf.cat","Tümü"),q:"",rsi:"",trend:"",sort:store.get("etf.sort",{k:"score",dir:-1}),watch:new Set(store.get("etf.watch",[])),theme:store.get("etf.theme","dark")};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtP=v=>v==null?'<span class="mut">—</span>':`<span class="${v>0?"up":v<0?"down":"mut"}">${v>0?"+":""}${v.toFixed(1)}%</span>`;
+const fmtN=(v,d=2)=>v==null?"—":v.toLocaleString("tr-TR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const trDate=s=>{if(!s)return"—";const[y,m,d]=s.split("-");return`${d}.${m}.${y}`};
+
+function applyTheme(){document.documentElement.dataset.theme=S.theme;$("#themeBtn").textContent=S.theme==="light"?"Koyu tema":"Açık tema";document.querySelector('meta[name=theme-color]').content=S.theme==="light"?"#f6f5f1":"#0f1115"}
+applyTheme();
+$("#themeBtn").onclick=()=>{S.theme=S.theme==="light"?"dark":"light";store.set("etf.theme",S.theme);applyTheme();render()};
+
+function heatColor(v,scale){
+  if(v==null)return S.theme==="light"?"#b9b6ad":"#3a3f4b";
+  const t=Math.max(-1,Math.min(1,v/scale));
+  const a=Math.abs(t);
+  // nötr gri → yeşil / kırmızı
+  const base=S.theme==="light"?[150,150,145]:[58,63,75];
+  const to=t>=0?[22,160,95]:[214,58,58];
+  const c=base.map((b,i)=>Math.round(b+(to[i]-b)*Math.pow(a,.8)));
+  return `rgb(${c.join(",")})`;
+}
+const scaleFor=p=>({"1G":3,"1H":6,"1A":10,"3A":18,"6A":25,"YBB":30,"1Y":35,"3Y":60,"5Y":90}[p]||20);
+function scoreBg(s){if(s==null)return"transparent";const t=(s-50)/50;return heatColor(t*10,10)}
+
+function lastBizDay(){
+  // ABD saatine göre en son tamamlanmış işlem günü (kabaca): NY'de saat 16:30'dan önceyse bir önceki iş günü
+  const now=new Date();
+  const ny=new Date(now.toLocaleString("en-US",{timeZone:"America/New_York"}));
+  let d=new Date(ny);
+  if(ny.getHours()*60+ny.getMinutes()<16*60+30)d.setDate(d.getDate()-1);
+  while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()-1);
+  return d;
+}
+function bizDaysBetween(a,b){let n=0;const d=new Date(a);while(d<b){d.setDate(d.getDate()+1);if(d.getDay()!==0&&d.getDay()!==6)n++}return n}
+
+async function load(){
+  try{
+    const r=await fetch("data/etf_data.json?v="+Date.now(),{cache:"no-store"});
+    if(!r.ok)throw new Error(r.status);
+    S.data=await r.json();
+  }catch(e){
+    $("#meta").textContent="";
+    $("#main").innerHTML=`<div class="empty"><b>Veri bulunamadı.</b><br><br>Site GitHub Pages üzerinde çalışıyorsa, Actions sekmesinden “ETF verisini guncelle” işini bir kez çalıştır.<br>Dosyayı bilgisayarda çift tıklayarak açtıysan veri yüklenmez; GitHub Pages adresinden aç.</div>`;
+    return;
+  }
+  S.byT=Object.fromEntries(S.data.etfs.map(e=>[e.t,e]));
+  const up=new Date(S.data.updated);
+  $("#meta").textContent=`${S.data.etfs.length} ETF · son kapanış ${trDate(S.data.lastDate)} · güncelleme ${up.toLocaleString("tr-TR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}`;
+  const exp=lastBizDay();const last=new Date(S.data.lastDate+"T12:00:00");
+  const behind=bizDaysBetween(last,exp);
+  if(behind>=2){
+    $("#banner").innerHTML=`<div class="banner">⚠ <b>Veri gecikmeli.</b> Son veri ${trDate(S.data.lastDate)}. Otomatik güncelleme çalışmamış olabilir; GitHub'da Actions sekmesine bak.</div>`;
+  }
+  render();
+}
+
+function filtered(){
+  const q=S.q.trim().toLocaleLowerCase("tr");
+  return S.data.etfs.filter(e=>{
+    if(S.cat==="İzleme"&&!S.watch.has(e.t))return false;
+    if(S.cat!=="Tümü"&&S.cat!=="İzleme"&&e.cat!==S.cat)return false;
+    if(q&&!(e.t.toLocaleLowerCase("tr").includes(q)||e.name.toLocaleLowerCase("tr").includes(q)||(e.sub||"").toLocaleLowerCase("tr").includes(q)))return false;
+    if(S.rsi==="lo"&&!(e.rsi!=null&&e.rsi<30))return false;
+    if(S.rsi==="hi"&&!(e.rsi!=null&&e.rsi>70))return false;
+    if(S.trend==="up"&&!(e.sma200!=null&&e.sma200>0))return false;
+    if(S.trend==="down"&&!(e.sma200!=null&&e.sma200<0))return false;
+    return true;
+  });
+}
+function sortVal(e,k){
+  if(PERIODS.some(p=>p[0]===k))return e.r[k];
+  return e[k];
+}
+function sorted(list){
+  const {k,dir}=S.sort;
+  return list.slice().sort((a,b)=>{
+    let x=sortVal(a,k),y=sortVal(b,k);
+    if(typeof x==="string"||typeof y==="string")return dir*String(x??"").localeCompare(String(y??""),"tr");
+    if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;
+    return dir*(x-y);
+  });
+}
+
+function renderStrip(){
+  $("#strip").innerHTML=STRIP.filter(t=>S.byT[t]).map(t=>{const e=S.byT[t];return`<div class="tile" data-t="${t}"><div class="k">${t}</div><div class="n">${esc(e.name)}</div><div class="v">${fmtN(e.price)} &nbsp;${fmtP(e.r["1G"])}</div></div>`}).join("");
+}
+function renderChips(){
+  const counts={};S.data.etfs.forEach(e=>counts[e.cat]=(counts[e.cat]||0)+1);
+  const items=[["Tümü",S.data.etfs.length],["İzleme",S.watch.size],...CATS.filter(c=>counts[c]).map(c=>[c,counts[c]])];
+  $("#chips").innerHTML=items.map(([c,n])=>`<button class="chip ${S.cat===c?"on":""}" data-c="${esc(c)}">${c==="İzleme"?"★ İzleme listesi":esc(c)}<span class="c">${n}</span></button>`).join("");
+}
+function renderSegs(){
+  $("#perSeg").innerHTML=PERIODS.map(([k,l])=>`<button data-p="${k}" class="${S.per===k?"on":""}">${l}</button>`).join("");
+  [...$("#viewSeg").children].forEach(b=>b.classList.toggle("on",b.dataset.v===S.view));
+}
+
+function renderTable(list){
+  const cols=[["star","",""],["t","KOD","l"],["name","AD","l"],["cat","KATEGORİ","l hide-sm"],["price","FİYAT",""],["rsi","RSI",""],
+    ...PERIODS.map(([k,l])=>[k,l,["3Y","5Y","YBB"].includes(k)?"hide-sm":""]),["sma200","200G ORT.","hide-sm"],["hi52","ZİRVEDEN","hide-sm"],["score","PUAN",""]];
+  const th=cols.map(([k,l,c])=>k==="star"?`<th style="width:28px"></th>`:`<th data-k="${k}" class="${c} ${S.sort.k===k?"sorted":""}">${l}${S.sort.k===k?(S.sort.dir<0?" ↓":" ↑"):""}</th>`).join("");
+  const rows=list.map(e=>{
+    const rsiC=e.rsi==null?"mut":e.rsi<30?"rsi-lo":e.rsi>70?"rsi-hi":"";
+    return`<tr data-t="${e.t}">
+      <td><button class="star ${S.watch.has(e.t)?"on":""}" data-star="${e.t}" title="İzleme listesi">${S.watch.has(e.t)?"★":"☆"}</button></td>
+      <td class="l tk">${e.flag?e.flag+" ":""}${e.t}</td>
+      <td class="l nm" title="${esc(e.name)}">${esc(e.name)}</td>
+      <td class="l cat hide-sm">${esc(e.cat)} · ${esc(e.sub||"")}</td>
+      <td class="num">${fmtN(e.price)}</td>
+      <td class="num ${rsiC}">${e.rsi==null?"—":Math.round(e.rsi)}</td>
+      ${PERIODS.map(([k])=>`<td class="num ${["3Y","5Y","YBB"].includes(k)?"hide-sm":""}">${fmtP(e.r[k])}</td>`).join("")}
+      <td class="num hide-sm">${fmtP(e.sma200)}</td>
+      <td class="num hide-sm">${fmtP(e.hi52)}</td>
+      <td class="num"><span class="score" style="background:${scoreBg(e.score)};color:#fff">${e.score??"—"}</span></td>
+    </tr>`}).join("");
+  $("#main").innerHTML=list.length?`<div class="tblwrap"><table><thead><tr>${th}</tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="empty">Bu filtrelerle eşleşen ETF yok.</div>`;
+}
+
+function renderHeat(list){
+  const sc=scaleFor(S.per);
+  const groups=S.cat==="Ülke"?groupBy(list,e=>e.sub):groupBy(list,e=>e.cat);
+  const order=S.cat==="Ülke"?Object.keys(groups):CATS.filter(c=>groups[c]);
+  const html=order.map(g=>{
+    const items=groups[g].slice().sort((a,b)=>(b.r[S.per]??-1e9)-(a.r[S.per]??-1e9));
+    return`<div class="hgroup"><h3>${esc(g)} <span style="opacity:.6">· ${S.per}</span></h3><div class="hgrid">${items.map(e=>
+      `<div class="hcell" data-t="${e.t}" style="background:${heatColor(e.r[S.per],sc)}" title="${esc(e.name)}">
+        <div class="a"><span>${e.flag?e.flag+" ":""}${e.t}</span>${S.watch.has(e.t)?"<span>★</span>":""}</div>
+        <div class="b">${esc(e.name)}</div>
+        <div class="c">${e.r[S.per]==null?"—":(e.r[S.per]>0?"+":"")+e.r[S.per].toFixed(1)+"%"}</div></div>`).join("")}</div></div>`}).join("");
+  $("#main").innerHTML=list.length?`<div class="heat">${html}</div>`:`<div class="empty">Bu filtrelerle eşleşen ETF yok.</div>`;
+}
+function groupBy(a,f){const o={};a.forEach(x=>{const k=f(x);(o[k]=o[k]||[]).push(x)});return o}
+
+function render(){
+  if(!S.data)return;
+  renderStrip();renderChips();renderSegs();
+  const list=sorted(filtered());
+  S.view==="heat"?renderHeat(list):renderTable(list);
+}
+
+// ---- detay penceresi ----
+let M={t:null,range:"1Y",cmp:true};
+function openDetail(t){M.t=t;drawModal();$("#ov").classList.add("show")}
+function closeDetail(){$("#ov").classList.remove("show");M.t=null}
+function drawModal(){
+  const e=S.byT[M.t];if(!e)return;
+  const st=(k,v)=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  $("#modal").innerHTML=`
+    <div class="mhead">
+      <div><h2>${e.flag?e.flag+" ":""}${e.t} <button class="star ${S.watch.has(e.t)?"on":""}" data-star="${e.t}" style="font-size:20px">${S.watch.has(e.t)?"★":"☆"}</button></h2>
+      <div class="sub">${esc(e.name)} · ${esc(e.cat)} · ${esc(e.sub||"")}</div></div>
+      <div class="spacer"></div>
+      <div><div class="mprice">$${fmtN(e.price)}</div><div style="text-align:right;font-family:var(--mono)">${fmtP(e.r["1G"])} bugün</div></div>
+      <button class="btn" id="mclose">✕</button>
+    </div>
+    <div class="bar">
+      <div class="seg" id="rangeSeg"><button data-r="3A">3A</button><button data-r="6A">6A</button><button data-r="1Y">1Y</button><button data-r="5Y">5Y</button></div>
+      ${e.t!=="SPY"?`<label class="label"><input type="checkbox" id="cmpBox" ${M.cmp?"checked":""}> SPY ile karşılaştır</label>`:""}
+      <div class="spacer"></div><span class="label" id="chartRet"></span>
+    </div>
+    <svg class="chart" id="chart"></svg>
+    <div class="stats">
+      ${PERIODS.map(([k])=>st(k+" getiri",fmtP(e.r[k]))).join("")}
+      ${st("RSI (14)",e.rsi==null?"—":e.rsi.toFixed(0))}
+      ${st("50 günlük ort.",fmtP(e.sma50))}
+      ${st("200 günlük ort.",fmtP(e.sma200))}
+      ${st("52 hafta zirveden",fmtP(e.hi52))}
+      ${st("Volatilite (3A, yıllık)",e.vol3a==null?"—":"%"+e.vol3a.toFixed(0))}
+      ${st("Günlük işlem hacmi",e.dollarVol==null?"—":"$"+fmtN(e.dollarVol,0)+"M")}
+      ${st("Puan",e.score??"—")}
+    </div>
+    <div class="note">Son veri: ${trDate(e.last)}${e.stale?" (bu ETF için son güncellemede veri gelmedi)":""}. <a href="https://finance.yahoo.com/quote/${e.t}" target="_blank" rel="noopener" style="color:var(--accent)">Yahoo Finance'ta aç ↗</a></div>`;
+  [...$("#rangeSeg").children].forEach(b=>b.classList.toggle("on",b.dataset.r===M.range));
+  drawChart();
+}
+function drawChart(){
+  const e=S.byT[M.t];const svg=$("#chart");if(!svg)return;
+  const W=svg.clientWidth||860,H=280,pl=8,pr=52,pt=12,pb=24;
+  const weekly=M.range==="5Y";
+  let dates=weekly?S.data.weeklyDates:S.data.dailyDates;let ys=weekly?e.w:e.d;let ref=M.cmp&&e.t!=="SPY"&&S.byT.SPY?(weekly?S.byT.SPY.w:S.byT.SPY.d):null;
+  const n=Math.min(dates.length,{"3A":64,"6A":127,"1Y":253,"5Y":261}[M.range]);
+  dates=dates.slice(-n);ys=(ys||[]).slice(-n);if(ref)ref=ref.slice(-n);
+  const first=ys.findIndex(v=>v!=null);
+  if(first<0){svg.innerHTML=`<text x="${W/2}" y="${H/2}" fill="currentColor" text-anchor="middle">Grafik verisi yok</text>`;return}
+  // karşılaştırma için ilk geçerli noktaya göre normalize (% değişim)
+  const base=ys[first];
+  const pct=ys.map(v=>v==null?null:(v/base-1)*100);
+  let rpct=null;if(ref){const rb=ref[first];rpct=rb?ref.map(v=>v==null?null:(v/rb-1)*100):null}
+  const vals=[...pct,...(rpct||[])].filter(v=>v!=null);
+  let lo=Math.min(...vals),hi=Math.max(...vals);const padv=(hi-lo)*.08||1;lo-=padv;hi+=padv;
+  const X=i=>pl+(W-pl-pr)*i/(dates.length-1||1),Y=v=>pt+(H-pt-pb)*(1-(v-lo)/(hi-lo));
+  const path=a=>{let d="",pen=false;a.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1);pen=true});return d};
+  const css=getComputedStyle(document.documentElement);
+  const cLine=css.getPropertyValue("--accent"),cMut=css.getPropertyValue("--muted"),cGrid=css.getPropertyValue("--line");
+  const end=pct[pct.length-1];
+  const col=end>=0?css.getPropertyValue("--up"):css.getPropertyValue("--down");
+  // ızgara
+  let g="";
+  const raw=(hi-lo)/5,mag=Math.pow(10,Math.floor(Math.log10(raw))),stp=[1,2,2.5,5,10].map(m=>m*mag).find(s=>s>=raw);
+  for(let v=Math.ceil(lo/stp)*stp;v<=hi;v+=stp){const y=Y(v);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="${cGrid}" stroke-width="1"/><text x="${W-pr+6}" y="${y+4}" font-size="11" fill="${cMut}" font-family="ui-monospace,monospace">${v>0?"+":""}${+v.toFixed(1)}%</text>`}
+  if(lo<0&&hi>0)g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(0)}" y2="${Y(0)}" stroke="${cMut}" stroke-dasharray="3 3" stroke-width="1"/>`;
+  // tarih etiketleri
+  let xl="";const nl=5;for(let i=0;i<nl;i++){const k=Math.round((dates.length-1)*i/(nl-1));xl+=`<text x="${X(k)}" y="${H-6}" font-size="11" fill="${cMut}" text-anchor="${i===0?"start":i===nl-1?"end":"middle"}">${trDate(dates[k])}</text>`}
+  // alan
+  const lastI=pct.length-1;
+  const area=path(pct)+`L${X(lastI)},${Y(lo)}L${X(first)},${Y(lo)}Z`;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  svg.innerHTML=`<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".22"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+    ${g}${xl}<path d="${area}" fill="url(#ga)"/>
+    ${rpct?`<path d="${path(rpct)}" fill="none" stroke="${cMut}" stroke-width="1.5" stroke-dasharray="4 3"/>`:""}
+    <path d="${path(pct)}" fill="none" stroke="${col}" stroke-width="2"/>
+    <line id="hx" y1="${pt}" y2="${H-pb}" stroke="${cMut}" stroke-width="1" style="display:none"/>
+    <g id="tip" style="display:none"><rect rx="6" fill="${css.getPropertyValue("--panel2")}" stroke="${cGrid}"/><text font-size="12" fill="${css.getPropertyValue("--text")}"></text></g>
+    <rect x="${pl}" y="${pt}" width="${W-pl-pr}" height="${H-pt-pb}" fill="transparent" id="hit"/>`;
+  const rEnd=rpct?rpct[rpct.length-1]:null;
+  $("#chartRet").innerHTML=`${M.range}: ${fmtP(end)}${rpct&&rEnd!=null?` · SPY ${fmtP(rEnd)}`:""}`;
+  const hit=svg.querySelector("#hit"),hx=svg.querySelector("#hx"),tip=svg.querySelector("#tip");
+  const move=ev=>{
+    const r=svg.getBoundingClientRect();const cx=((ev.touches?ev.touches[0].clientX:ev.clientX)-r.left)*W/r.width;
+    let i=Math.round((cx-pl)/(W-pl-pr)*(dates.length-1));i=Math.max(0,Math.min(dates.length-1,i));
+    if(ys[i]==null)return;
+    hx.setAttribute("x1",X(i));hx.setAttribute("x2",X(i));hx.style.display="";
+    const txt=`${trDate(dates[i])}  $${fmtN(ys[i])}  ${pct[i]>0?"+":""}${pct[i].toFixed(1)}%${rpct&&rpct[i]!=null?`  · SPY ${rpct[i]>0?"+":""}${rpct[i].toFixed(1)}%`:""}`;
+    const t=tip.querySelector("text");t.textContent=txt;
+    const tw=txt.length*6.6+16;let tx=X(i)+10;if(tx+tw>W-pr)tx=X(i)-tw-10;
+    tip.querySelector("rect").setAttribute("x",tx);tip.querySelector("rect").setAttribute("y",pt);tip.querySelector("rect").setAttribute("width",tw);tip.querySelector("rect").setAttribute("height",24);
+    t.setAttribute("x",tx+8);t.setAttribute("y",pt+16);tip.style.display="";
+  };
+  hit.addEventListener("mousemove",move);hit.addEventListener("touchmove",move,{passive:true});
+  hit.addEventListener("mouseleave",()=>{hx.style.display="none";tip.style.display="none"});
+}
+
+// ---- olaylar ----
+function toggleWatch(t){S.watch.has(t)?S.watch.delete(t):S.watch.add(t);store.set("etf.watch",[...S.watch]);render();if(M.t)drawModal()}
+document.addEventListener("click",ev=>{
+  const star=ev.target.closest("[data-star]");if(star){ev.stopPropagation();toggleWatch(star.dataset.star);return}
+  const th=ev.target.closest("th[data-k]");if(th){const k=th.dataset.k;S.sort=S.sort.k===k?{k,dir:-S.sort.dir}:{k,dir:["t","name","cat"].includes(k)?1:-1};store.set("etf.sort",S.sort);render();return}
+  const chip=ev.target.closest("[data-c]");if(chip){S.cat=chip.dataset.c;store.set("etf.cat",S.cat);render();return}
+  const p=ev.target.closest("[data-p]");if(p){S.per=p.dataset.p;store.set("etf.per",S.per);if(S.view==="table"&&PERIODS.some(x=>x[0]===S.sort.k)){S.sort={k:S.per,dir:-1};store.set("etf.sort",S.sort)}render();return}
+  const v=ev.target.closest("[data-v]");if(v){S.view=v.dataset.v;store.set("etf.view",S.view);render();return}
+  const rg=ev.target.closest("[data-r]");if(rg){M.range=rg.dataset.r;[...$("#rangeSeg").children].forEach(b=>b.classList.toggle("on",b.dataset.r===M.range));drawChart();return}
+  if(ev.target.id==="mclose"||ev.target.id==="ov"){closeDetail();return}
+  const row=ev.target.closest("[data-t]");if(row&&!ev.target.closest(".modal")){openDetail(row.dataset.t)}
+});
+document.addEventListener("change",ev=>{if(ev.target.id==="cmpBox"){M.cmp=ev.target.checked;drawChart()}});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape")closeDetail()});
+$("#q").addEventListener("input",ev=>{S.q=ev.target.value;render()});
+$("#rsiSel").onchange=ev=>{S.rsi=ev.target.value;render()};
+$("#trendSel").onchange=ev=>{S.trend=ev.target.value;render()};
+window.addEventListener("resize",()=>{if(M.t)drawChart()});
+load();
+</script>
+</body>
+</html>

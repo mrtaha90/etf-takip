@@ -1,0 +1,920 @@
+{
+ "etfs": [
+  {
+   "t": "SPY",
+   "name": "S&P 500",
+   "cat": "Endeks",
+   "sub": "ABD büyük"
+  },
+  {
+   "t": "QQQ",
+   "name": "Nasdaq 100",
+   "cat": "Endeks",
+   "sub": "ABD teknoloji ağırlıklı"
+  },
+  {
+   "t": "DIA",
+   "name": "Dow Jones 30",
+   "cat": "Endeks",
+   "sub": "ABD büyük"
+  },
+  {
+   "t": "IWM",
+   "name": "Russell 2000",
+   "cat": "Endeks",
+   "sub": "ABD küçük ölçek"
+  },
+  {
+   "t": "MDY",
+   "name": "S&P MidCap 400",
+   "cat": "Endeks",
+   "sub": "ABD orta ölçek"
+  },
+  {
+   "t": "RSP",
+   "name": "S&P 500 Eşit Ağırlık",
+   "cat": "Endeks",
+   "sub": "ABD büyük"
+  },
+  {
+   "t": "VTI",
+   "name": "ABD Toplam Piyasa",
+   "cat": "Endeks",
+   "sub": "ABD geniş"
+  },
+  {
+   "t": "ACWI",
+   "name": "MSCI Dünya (ACWI)",
+   "cat": "Endeks",
+   "sub": "Dünya"
+  },
+  {
+   "t": "XLK",
+   "name": "Teknoloji",
+   "cat": "Sektör",
+   "sub": "S&P sektör"
+  },
+  {
+   "t": "XLF",
+   "name": "Finans",
+   "cat": "Sektör",
+   "sub": "S&P sektör"
+  },
+  {
+   "t": "XLV",
+   "name": "Sağlık",
+   "cat": "Sektör",
+   "sub": "S&P sektör"
+  },
+  {
+   "t": "XLE",
+   "name": "Enerji",
+   "cat": "Sektör",
+   "sub": "S&P sektör"
+  },
+  {
+   "t": "XLI",
+   "name": "Sanayi",
+   "cat": "Sektör",
+   "sub": "S&P sektör"
+  },
+  {
+   "t": "XLY",
+   "name": "Tüketici (Zorunlu Olmayan)",
+   "cat": "Sektör",
+   "sub": "S&P sektör"
+  },
+  {
+   "t": "XLP",
+   "name": "Tüketici (Temel)",
+   "cat": "Sektör",
+   "sub": "S&P sektör"
+  },
+  {
+   "t": "XLU",
+   "name": "Kamu Hizmetleri",
+   "cat": "Sektör",
+   "sub": "S&P sektör"
+  },
+  {
+   "t": "XLB",
+   "name": "Hammadde",
+   "cat": "Sektör",
+   "sub": "S&P sektör"
+  },
+  {
+   "t": "XLRE",
+   "name": "Gayrimenkul",
+   "cat": "Sektör",
+   "sub": "S&P sektör"
+  },
+  {
+   "t": "XLC",
+   "name": "İletişim Hizmetleri",
+   "cat": "Sektör",
+   "sub": "S&P sektör"
+  },
+  {
+   "t": "SMH",
+   "name": "Yarı İletken (VanEck)",
+   "cat": "Alt Sektör",
+   "sub": "Teknoloji"
+  },
+  {
+   "t": "SOXX",
+   "name": "Yarı İletken (iShares)",
+   "cat": "Alt Sektör",
+   "sub": "Teknoloji"
+  },
+  {
+   "t": "IGV",
+   "name": "Yazılım",
+   "cat": "Alt Sektör",
+   "sub": "Teknoloji"
+  },
+  {
+   "t": "XBI",
+   "name": "Biyoteknoloji (eşit ağırlık)",
+   "cat": "Alt Sektör",
+   "sub": "Sağlık"
+  },
+  {
+   "t": "IBB",
+   "name": "Biyoteknoloji",
+   "cat": "Alt Sektör",
+   "sub": "Sağlık"
+  },
+  {
+   "t": "IHI",
+   "name": "Tıbbi Cihaz",
+   "cat": "Alt Sektör",
+   "sub": "Sağlık"
+  },
+  {
+   "t": "KRE",
+   "name": "Bölgesel Bankalar",
+   "cat": "Alt Sektör",
+   "sub": "Finans"
+  },
+  {
+   "t": "KBE",
+   "name": "Bankalar",
+   "cat": "Alt Sektör",
+   "sub": "Finans"
+  },
+  {
+   "t": "KIE",
+   "name": "Sigorta",
+   "cat": "Alt Sektör",
+   "sub": "Finans"
+  },
+  {
+   "t": "IAI",
+   "name": "Aracı Kurumlar",
+   "cat": "Alt Sektör",
+   "sub": "Finans"
+  },
+  {
+   "t": "XHB",
+   "name": "Ev İnşaatı & Yapı",
+   "cat": "Alt Sektör",
+   "sub": "Tüketici"
+  },
+  {
+   "t": "ITB",
+   "name": "Konut İnşaatçıları",
+   "cat": "Alt Sektör",
+   "sub": "Tüketici"
+  },
+  {
+   "t": "XRT",
+   "name": "Perakende",
+   "cat": "Alt Sektör",
+   "sub": "Tüketici"
+  },
+  {
+   "t": "ITA",
+   "name": "Savunma & Havacılık (iShares)",
+   "cat": "Alt Sektör",
+   "sub": "Sanayi"
+  },
+  {
+   "t": "XAR",
+   "name": "Savunma & Havacılık (SPDR)",
+   "cat": "Alt Sektör",
+   "sub": "Sanayi"
+  },
+  {
+   "t": "JETS",
+   "name": "Havayolları",
+   "cat": "Alt Sektör",
+   "sub": "Sanayi"
+  },
+  {
+   "t": "IYT",
+   "name": "Ulaşım",
+   "cat": "Alt Sektör",
+   "sub": "Sanayi"
+  },
+  {
+   "t": "PAVE",
+   "name": "ABD Altyapı",
+   "cat": "Alt Sektör",
+   "sub": "Sanayi"
+  },
+  {
+   "t": "XOP",
+   "name": "Petrol & Gaz Arama",
+   "cat": "Alt Sektör",
+   "sub": "Enerji"
+  },
+  {
+   "t": "OIH",
+   "name": "Petrol Hizmetleri",
+   "cat": "Alt Sektör",
+   "sub": "Enerji"
+  },
+  {
+   "t": "XME",
+   "name": "Metal & Madencilik",
+   "cat": "Alt Sektör",
+   "sub": "Hammadde"
+  },
+  {
+   "t": "GDX",
+   "name": "Altın Madencileri",
+   "cat": "Alt Sektör",
+   "sub": "Hammadde"
+  },
+  {
+   "t": "GDXJ",
+   "name": "Küçük Altın Madencileri",
+   "cat": "Alt Sektör",
+   "sub": "Hammadde"
+  },
+  {
+   "t": "SIL",
+   "name": "Gümüş Madencileri",
+   "cat": "Alt Sektör",
+   "sub": "Hammadde"
+  },
+  {
+   "t": "COPX",
+   "name": "Bakır Madencileri",
+   "cat": "Alt Sektör",
+   "sub": "Hammadde"
+  },
+  {
+   "t": "ARKK",
+   "name": "ARK İnovasyon",
+   "cat": "Tema",
+   "sub": "İnovasyon"
+  },
+  {
+   "t": "ARKG",
+   "name": "Genomik",
+   "cat": "Tema",
+   "sub": "Sağlık"
+  },
+  {
+   "t": "AIQ",
+   "name": "Yapay Zekâ & Teknoloji",
+   "cat": "Tema",
+   "sub": "YZ"
+  },
+  {
+   "t": "BOTZ",
+   "name": "Robotik & Yapay Zekâ",
+   "cat": "Tema",
+   "sub": "YZ"
+  },
+  {
+   "t": "CIBR",
+   "name": "Siber Güvenlik",
+   "cat": "Tema",
+   "sub": "Teknoloji"
+  },
+  {
+   "t": "SKYY",
+   "name": "Bulut Bilişim",
+   "cat": "Tema",
+   "sub": "Teknoloji"
+  },
+  {
+   "t": "QTUM",
+   "name": "Kuantum & Yeni Nesil Bilişim",
+   "cat": "Tema",
+   "sub": "Teknoloji"
+  },
+  {
+   "t": "FINX",
+   "name": "Fintek",
+   "cat": "Tema",
+   "sub": "Finans"
+  },
+  {
+   "t": "BLOK",
+   "name": "Blokzincir",
+   "cat": "Tema",
+   "sub": "Kripto"
+  },
+  {
+   "t": "IBIT",
+   "name": "Bitcoin (iShares)",
+   "cat": "Tema",
+   "sub": "Kripto"
+  },
+  {
+   "t": "ETHA",
+   "name": "Ethereum (iShares)",
+   "cat": "Tema",
+   "sub": "Kripto"
+  },
+  {
+   "t": "ICLN",
+   "name": "Temiz Enerji",
+   "cat": "Tema",
+   "sub": "Enerji dönüşümü"
+  },
+  {
+   "t": "TAN",
+   "name": "Güneş Enerjisi",
+   "cat": "Tema",
+   "sub": "Enerji dönüşümü"
+  },
+  {
+   "t": "LIT",
+   "name": "Lityum & Batarya",
+   "cat": "Tema",
+   "sub": "Enerji dönüşümü"
+  },
+  {
+   "t": "URA",
+   "name": "Uranyum",
+   "cat": "Tema",
+   "sub": "Nükleer"
+  },
+  {
+   "t": "URNM",
+   "name": "Uranyum Madencileri",
+   "cat": "Tema",
+   "sub": "Nükleer"
+  },
+  {
+   "t": "GRID",
+   "name": "Akıllı Şebeke",
+   "cat": "Tema",
+   "sub": "Altyapı"
+  },
+  {
+   "t": "ARKX",
+   "name": "Uzay & Keşif",
+   "cat": "Tema",
+   "sub": "Uzay"
+  },
+  {
+   "t": "ESPO",
+   "name": "Video Oyun & E-spor",
+   "cat": "Tema",
+   "sub": "Tüketici"
+  },
+  {
+   "t": "PHO",
+   "name": "Su",
+   "cat": "Tema",
+   "sub": "Altyapı"
+  },
+  {
+   "t": "MOO",
+   "name": "Tarım İşletmeleri",
+   "cat": "Tema",
+   "sub": "Tarım"
+  },
+  {
+   "t": "MTUM",
+   "name": "Momentum",
+   "cat": "Faktör",
+   "sub": "Faktör"
+  },
+  {
+   "t": "QUAL",
+   "name": "Kalite",
+   "cat": "Faktör",
+   "sub": "Faktör"
+  },
+  {
+   "t": "USMV",
+   "name": "Düşük Volatilite",
+   "cat": "Faktör",
+   "sub": "Faktör"
+  },
+  {
+   "t": "VLUE",
+   "name": "Değer (iShares)",
+   "cat": "Faktör",
+   "sub": "Faktör"
+  },
+  {
+   "t": "VUG",
+   "name": "Büyüme",
+   "cat": "Faktör",
+   "sub": "Stil"
+  },
+  {
+   "t": "VTV",
+   "name": "Değer (Vanguard)",
+   "cat": "Faktör",
+   "sub": "Stil"
+  },
+  {
+   "t": "SCHD",
+   "name": "Temettü",
+   "cat": "Faktör",
+   "sub": "Temettü"
+  },
+  {
+   "t": "VIG",
+   "name": "Temettü Büyümesi",
+   "cat": "Faktör",
+   "sub": "Temettü"
+  },
+  {
+   "t": "SPHB",
+   "name": "Yüksek Beta",
+   "cat": "Faktör",
+   "sub": "Faktör"
+  },
+  {
+   "t": "EWJ",
+   "name": "Japonya",
+   "cat": "Ülke",
+   "sub": "Asya",
+   "flag": "🇯🇵"
+  },
+  {
+   "t": "FXI",
+   "name": "Çin (Büyük Şirketler)",
+   "cat": "Ülke",
+   "sub": "Asya",
+   "flag": "🇨🇳"
+  },
+  {
+   "t": "MCHI",
+   "name": "Çin",
+   "cat": "Ülke",
+   "sub": "Asya",
+   "flag": "🇨🇳"
+  },
+  {
+   "t": "KWEB",
+   "name": "Çin İnternet",
+   "cat": "Ülke",
+   "sub": "Asya",
+   "flag": "🇨🇳"
+  },
+  {
+   "t": "EWH",
+   "name": "Hong Kong",
+   "cat": "Ülke",
+   "sub": "Asya",
+   "flag": "🇭🇰"
+  },
+  {
+   "t": "EWT",
+   "name": "Tayvan",
+   "cat": "Ülke",
+   "sub": "Asya",
+   "flag": "🇹🇼"
+  },
+  {
+   "t": "EWY",
+   "name": "Güney Kore",
+   "cat": "Ülke",
+   "sub": "Asya",
+   "flag": "🇰🇷"
+  },
+  {
+   "t": "INDA",
+   "name": "Hindistan",
+   "cat": "Ülke",
+   "sub": "Asya",
+   "flag": "🇮🇳"
+  },
+  {
+   "t": "EWS",
+   "name": "Singapur",
+   "cat": "Ülke",
+   "sub": "Asya",
+   "flag": "🇸🇬"
+  },
+  {
+   "t": "EWM",
+   "name": "Malezya",
+   "cat": "Ülke",
+   "sub": "Asya",
+   "flag": "🇲🇾"
+  },
+  {
+   "t": "THD",
+   "name": "Tayland",
+   "cat": "Ülke",
+   "sub": "Asya",
+   "flag": "🇹🇭"
+  },
+  {
+   "t": "EIDO",
+   "name": "Endonezya",
+   "cat": "Ülke",
+   "sub": "Asya",
+   "flag": "🇮🇩"
+  },
+  {
+   "t": "EPHE",
+   "name": "Filipinler",
+   "cat": "Ülke",
+   "sub": "Asya",
+   "flag": "🇵🇭"
+  },
+  {
+   "t": "VNM",
+   "name": "Vietnam",
+   "cat": "Ülke",
+   "sub": "Asya",
+   "flag": "🇻🇳"
+  },
+  {
+   "t": "EWA",
+   "name": "Avustralya",
+   "cat": "Ülke",
+   "sub": "Okyanusya",
+   "flag": "🇦🇺"
+  },
+  {
+   "t": "EWG",
+   "name": "Almanya",
+   "cat": "Ülke",
+   "sub": "Avrupa",
+   "flag": "🇩🇪"
+  },
+  {
+   "t": "EWU",
+   "name": "İngiltere",
+   "cat": "Ülke",
+   "sub": "Avrupa",
+   "flag": "🇬🇧"
+  },
+  {
+   "t": "EWQ",
+   "name": "Fransa",
+   "cat": "Ülke",
+   "sub": "Avrupa",
+   "flag": "🇫🇷"
+  },
+  {
+   "t": "EWI",
+   "name": "İtalya",
+   "cat": "Ülke",
+   "sub": "Avrupa",
+   "flag": "🇮🇹"
+  },
+  {
+   "t": "EWP",
+   "name": "İspanya",
+   "cat": "Ülke",
+   "sub": "Avrupa",
+   "flag": "🇪🇸"
+  },
+  {
+   "t": "EWL",
+   "name": "İsviçre",
+   "cat": "Ülke",
+   "sub": "Avrupa",
+   "flag": "🇨🇭"
+  },
+  {
+   "t": "EWN",
+   "name": "Hollanda",
+   "cat": "Ülke",
+   "sub": "Avrupa",
+   "flag": "🇳🇱"
+  },
+  {
+   "t": "EWD",
+   "name": "İsveç",
+   "cat": "Ülke",
+   "sub": "Avrupa",
+   "flag": "🇸🇪"
+  },
+  {
+   "t": "NORW",
+   "name": "Norveç",
+   "cat": "Ülke",
+   "sub": "Avrupa",
+   "flag": "🇳🇴"
+  },
+  {
+   "t": "EDEN",
+   "name": "Danimarka",
+   "cat": "Ülke",
+   "sub": "Avrupa",
+   "flag": "🇩🇰"
+  },
+  {
+   "t": "EWO",
+   "name": "Avusturya",
+   "cat": "Ülke",
+   "sub": "Avrupa",
+   "flag": "🇦🇹"
+  },
+  {
+   "t": "EWK",
+   "name": "Belçika",
+   "cat": "Ülke",
+   "sub": "Avrupa",
+   "flag": "🇧🇪"
+  },
+  {
+   "t": "EPOL",
+   "name": "Polonya",
+   "cat": "Ülke",
+   "sub": "Avrupa",
+   "flag": "🇵🇱"
+  },
+  {
+   "t": "GREK",
+   "name": "Yunanistan",
+   "cat": "Ülke",
+   "sub": "Avrupa",
+   "flag": "🇬🇷"
+  },
+  {
+   "t": "TUR",
+   "name": "Türkiye",
+   "cat": "Ülke",
+   "sub": "Avrupa",
+   "flag": "🇹🇷"
+  },
+  {
+   "t": "EWC",
+   "name": "Kanada",
+   "cat": "Ülke",
+   "sub": "Amerika",
+   "flag": "🇨🇦"
+  },
+  {
+   "t": "EWW",
+   "name": "Meksika",
+   "cat": "Ülke",
+   "sub": "Amerika",
+   "flag": "🇲🇽"
+  },
+  {
+   "t": "EWZ",
+   "name": "Brezilya",
+   "cat": "Ülke",
+   "sub": "Amerika",
+   "flag": "🇧🇷"
+  },
+  {
+   "t": "ARGT",
+   "name": "Arjantin",
+   "cat": "Ülke",
+   "sub": "Amerika",
+   "flag": "🇦🇷"
+  },
+  {
+   "t": "ECH",
+   "name": "Şili",
+   "cat": "Ülke",
+   "sub": "Amerika",
+   "flag": "🇨🇱"
+  },
+  {
+   "t": "EPU",
+   "name": "Peru",
+   "cat": "Ülke",
+   "sub": "Amerika",
+   "flag": "🇵🇪"
+  },
+  {
+   "t": "EZA",
+   "name": "Güney Afrika",
+   "cat": "Ülke",
+   "sub": "Afrika & Orta Doğu",
+   "flag": "🇿🇦"
+  },
+  {
+   "t": "KSA",
+   "name": "Suudi Arabistan",
+   "cat": "Ülke",
+   "sub": "Afrika & Orta Doğu",
+   "flag": "🇸🇦"
+  },
+  {
+   "t": "UAE",
+   "name": "Birleşik Arap Emirlikleri",
+   "cat": "Ülke",
+   "sub": "Afrika & Orta Doğu",
+   "flag": "🇦🇪"
+  },
+  {
+   "t": "EIS",
+   "name": "İsrail",
+   "cat": "Ülke",
+   "sub": "Afrika & Orta Doğu",
+   "flag": "🇮🇱"
+  },
+  {
+   "t": "VEA",
+   "name": "Gelişmiş Piyasalar (ABD hariç)",
+   "cat": "Bölge",
+   "sub": "Gelişmiş"
+  },
+  {
+   "t": "EFA",
+   "name": "MSCI EAFE",
+   "cat": "Bölge",
+   "sub": "Gelişmiş"
+  },
+  {
+   "t": "VWO",
+   "name": "Gelişen Piyasalar (Vanguard)",
+   "cat": "Bölge",
+   "sub": "Gelişen"
+  },
+  {
+   "t": "EEM",
+   "name": "Gelişen Piyasalar (iShares)",
+   "cat": "Bölge",
+   "sub": "Gelişen"
+  },
+  {
+   "t": "VGK",
+   "name": "Avrupa",
+   "cat": "Bölge",
+   "sub": "Avrupa"
+  },
+  {
+   "t": "EZU",
+   "name": "Euro Bölgesi",
+   "cat": "Bölge",
+   "sub": "Avrupa"
+  },
+  {
+   "t": "AAXJ",
+   "name": "Asya (Japonya hariç)",
+   "cat": "Bölge",
+   "sub": "Asya"
+  },
+  {
+   "t": "ILF",
+   "name": "Latin Amerika",
+   "cat": "Bölge",
+   "sub": "Amerika"
+  },
+  {
+   "t": "GLD",
+   "name": "Altın",
+   "cat": "Emtia & Döviz",
+   "sub": "Değerli metal"
+  },
+  {
+   "t": "SLV",
+   "name": "Gümüş",
+   "cat": "Emtia & Döviz",
+   "sub": "Değerli metal"
+  },
+  {
+   "t": "PPLT",
+   "name": "Platin",
+   "cat": "Emtia & Döviz",
+   "sub": "Değerli metal"
+  },
+  {
+   "t": "PALL",
+   "name": "Paladyum",
+   "cat": "Emtia & Döviz",
+   "sub": "Değerli metal"
+  },
+  {
+   "t": "CPER",
+   "name": "Bakır",
+   "cat": "Emtia & Döviz",
+   "sub": "Sanayi metali"
+  },
+  {
+   "t": "USO",
+   "name": "Ham Petrol (WTI)",
+   "cat": "Emtia & Döviz",
+   "sub": "Enerji"
+  },
+  {
+   "t": "BNO",
+   "name": "Brent Petrol",
+   "cat": "Emtia & Döviz",
+   "sub": "Enerji"
+  },
+  {
+   "t": "UNG",
+   "name": "Doğal Gaz",
+   "cat": "Emtia & Döviz",
+   "sub": "Enerji"
+  },
+  {
+   "t": "DBA",
+   "name": "Tarım Emtiaları",
+   "cat": "Emtia & Döviz",
+   "sub": "Tarım"
+  },
+  {
+   "t": "WEAT",
+   "name": "Buğday",
+   "cat": "Emtia & Döviz",
+   "sub": "Tarım"
+  },
+  {
+   "t": "CORN",
+   "name": "Mısır",
+   "cat": "Emtia & Döviz",
+   "sub": "Tarım"
+  },
+  {
+   "t": "DBC",
+   "name": "Geniş Emtia Sepeti",
+   "cat": "Emtia & Döviz",
+   "sub": "Geniş"
+  },
+  {
+   "t": "UUP",
+   "name": "ABD Doları Endeksi",
+   "cat": "Emtia & Döviz",
+   "sub": "Döviz"
+  },
+  {
+   "t": "FXE",
+   "name": "Euro",
+   "cat": "Emtia & Döviz",
+   "sub": "Döviz"
+  },
+  {
+   "t": "FXY",
+   "name": "Japon Yeni",
+   "cat": "Emtia & Döviz",
+   "sub": "Döviz"
+  },
+  {
+   "t": "BIL",
+   "name": "Hazine Bonosu (1-3 ay)",
+   "cat": "Tahvil",
+   "sub": "ABD Hazine"
+  },
+  {
+   "t": "SHY",
+   "name": "Hazine 1-3 Yıl",
+   "cat": "Tahvil",
+   "sub": "ABD Hazine"
+  },
+  {
+   "t": "IEF",
+   "name": "Hazine 7-10 Yıl",
+   "cat": "Tahvil",
+   "sub": "ABD Hazine"
+  },
+  {
+   "t": "TLT",
+   "name": "Hazine 20+ Yıl",
+   "cat": "Tahvil",
+   "sub": "ABD Hazine"
+  },
+  {
+   "t": "TIP",
+   "name": "Enflasyona Endeksli",
+   "cat": "Tahvil",
+   "sub": "ABD Hazine"
+  },
+  {
+   "t": "AGG",
+   "name": "ABD Toplam Tahvil",
+   "cat": "Tahvil",
+   "sub": "Geniş"
+  },
+  {
+   "t": "LQD",
+   "name": "Şirket Tahvili (Yatırım Yapılabilir)",
+   "cat": "Tahvil",
+   "sub": "Şirket"
+  },
+  {
+   "t": "HYG",
+   "name": "Yüksek Getirili Tahvil",
+   "cat": "Tahvil",
+   "sub": "Şirket"
+  },
+  {
+   "t": "EMB",
+   "name": "Gelişen Piyasa Tahvili",
+   "cat": "Tahvil",
+   "sub": "Gelişen"
+  }
+ ]
+}
