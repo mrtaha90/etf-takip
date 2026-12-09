@@ -1,0 +1,38 @@
+name: ETF verisini guncelle
+
+on:
+  schedule:
+    # Saatler UTC. ABD seansı içinde ~2 saatte bir + kapanıştan sonra bir kez (hafta içi)
+    - cron: "40 14,16,18,20 * * 1-5"
+    - cron: "40 21 * * 1-5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: etf-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Paketleri kur
+        run: pip install --quiet yfinance pandas numpy
+
+      - name: Veriyi çek
+        run: python scripts/fetch_data.py
+
+      - name: Kaydet
+        run: |
+          git config user.name "etf-bot"
+          git config user.email "etf-bot@users.noreply.github.com"
+          git add data/etf_data.json
+          git diff --staged --quiet || (git commit -m "Veri güncellendi $(date -u +'%Y-%m-%d %H:%M')" && git push)
