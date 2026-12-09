@@ -7,6 +7,10 @@
 <meta name="apple-mobile-web-app-title" content="ETF Takip">
 <meta name="theme-color" content="#0f1115">
 <title>ETF Takip</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{
   --bg:#0f1115;--panel:#161920;--panel2:#1c2029;--line:#262b36;--text:#e6e8ec;--muted:#8a93a6;--accent:#7aa2ff;
@@ -24,6 +28,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
 h1{font-size:20px;margin:0;letter-spacing:.3px}
 h1 span{color:var(--accent)}
+.brand{display:flex;align-items:center;gap:9px}.brand img{border-radius:7px;display:block}
 .meta{color:var(--muted);font-size:12.5px}
 .spacer{flex:1}
 .btn{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:6px 11px}
@@ -104,7 +109,7 @@ td.cat{color:var(--muted);font-size:12px}
 <body>
 <div class="wrap">
   <header>
-    <h1>ETF <span>Takip</span></h1>
+    <h1 class="brand"><img src="icon.svg" alt="" width="28" height="28">ETF <span>Takip</span></h1>
     <div class="meta" id="meta">Yükleniyor…</div>
     <div class="spacer"></div>
     <button class="btn" id="themeBtn" title="Tema değiştir">Açık tema</button>
