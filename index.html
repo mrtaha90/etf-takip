@@ -14,12 +14,12 @@
 <style>
 :root{
   --bg:#0f1115;--panel:#161920;--panel2:#1c2029;--line:#262b36;--text:#e6e8ec;--muted:#8a93a6;--accent:#7aa2ff;
-  --up:#3ecf8e;--down:#ff6b6b;--warn:#f5b84b;--chip:#1f2430;--chipOn:#2c3a5c;
+  --up:#3ecf8e;--down:#ff6b6b;--warn:#f5b84b;--chip:#1f2430;--chipOn:#2c3a5c;--dot:#2b313d;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 html[data-theme="light"]{
   --bg:#f6f5f1;--panel:#ffffff;--panel2:#f1efe9;--line:#e3e0d8;--text:#1d2129;--muted:#6b7280;--accent:#3559c7;
-  --up:#14945c;--down:#d43c3c;--warn:#b7791f;--chip:#efede7;--chipOn:#dfe6fb;
+  --up:#14945c;--down:#d43c3c;--warn:#b7791f;--chip:#efede7;--chipOn:#dfe6fb;--dot:#cfcbc1;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
@@ -93,6 +93,12 @@ td.cat{color:var(--muted);font-size:12px}
 .note{color:var(--muted);font-size:12px;margin-top:12px}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--muted);align-items:center;margin:6px 0 2px}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.mapwrap{position:relative;padding:10px 14px 4px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.mapwrap svg{width:100%;min-width:860px;display:block}
+.mapmsg{padding:30px;text-align:center;color:var(--muted)}
+.mchip{cursor:pointer}.mchip:hover rect{stroke-width:2.4}
+.maplegend{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);padding:6px 2px 10px}
+.maplegend i{display:inline-block;width:150px;height:8px;border-radius:4px}
 .hide-sm{}
 @media (max-width:760px){
   .wrap{padding:12px 10px 30px}
@@ -277,7 +283,12 @@ function renderHeat(list){
         <div class="a"><span>${e.flag?e.flag+" ":""}${e.t}</span>${S.watch.has(e.t)?"<span>★</span>":""}</div>
         <div class="b">${esc(e.name)}</div>
         <div class="c">${e.r[S.per]==null?"—":(e.r[S.per]>0?"+":"")+e.r[S.per].toFixed(1)+"%"}</div></div>`).join("")}</div></div>`}).join("");
-  $("#main").innerHTML=list.length?`<div class="heat">${html}</div>`:`<div class="empty">Bu filtrelerle eşleşen ETF yok.</div>`;
+  let mapHtml="";
+  if(S.cat==="Ülke"){
+    if(MAP.state==="ready")mapHtml=`<div class="mapwrap">${mapSVG(list)}</div>`;
+    else if(MAP.state!=="error"){mapHtml=`<div class="mapwrap"><div class="mapmsg">Dünya haritası yükleniyor…</div></div>`;ensureMap().then(()=>{if(S.cat==="Ülke"&&S.view==="heat")render()})}
+  }
+  $("#main").innerHTML=list.length?`${mapHtml}<div class="heat">${html}</div>`:`<div class="empty">Bu filtrelerle eşleşen ETF yok.</div>`;
 }
 function groupBy(a,f){const o={};a.forEach(x=>{const k=f(x);(o[k]=o[k]||[]).push(x)});return o}
 
@@ -286,6 +297,132 @@ function render(){
   renderStrip();renderChips();renderSegs();
   const list=sorted(filtered());
   S.view==="heat"?renderHeat(list):renderTable(list);
+}
+
+
+// ---- dünya haritası (Ülke ısı haritası) ----
+// iso: ISO 3166 sayısal kod, lat/lon: iğne, off: etiketin iğneye göre yeri (px)
+const MAPC=[
+ {iso:840,lat:39,lon:-98,off:[-20,10],t:["SPY"]},
+ {iso:124,lat:57,lon:-102,off:[-30,-25],t:["EWC"]},
+ {iso:484,lat:23.6,lon:-102.5,off:[-50,18],t:["EWW"]},
+ {iso:76,lat:-10,lon:-52,off:[60,-8],t:["EWZ"]},
+ {iso:604,lat:-9.5,lon:-75,off:[-50,0],t:["EPU"]},
+ {iso:152,lat:-32,lon:-71,off:[-50,0],t:["ECH"]},
+ {iso:32,lat:-36,lon:-64,off:[50,12],t:["ARGT"]},
+ {iso:826,lat:53.5,lon:-2,off:[-50,-28],t:["EWU"]},
+ {iso:528,lat:52.2,lon:5.3,off:[-95,-6],t:["EWN"]},
+ {iso:56,lat:50.6,lon:4.6,off:[-100,14],t:["EWK"]},
+ {iso:250,lat:46.6,lon:2.4,off:[-85,30],t:["EWQ"]},
+ {iso:724,lat:40.2,lon:-3.7,off:[-60,38],t:["EWP"]},
+ {iso:756,lat:46.8,lon:8.2,off:[-115,52],t:["EWL"]},
+ {iso:380,lat:42.8,lon:12.5,off:[10,62],t:["EWI"]},
+ {iso:578,lat:61,lon:9,off:[-30,-62],t:["NORW"]},
+ {iso:752,lat:62,lon:15,off:[25,-72],t:["EWD"]},
+ {iso:208,lat:56,lon:9.5,off:[70,-48],t:["EDEN"]},
+ {iso:276,lat:51.2,lon:10.4,off:[90,-26],t:["EWG"]},
+ {iso:616,lat:52,lon:19.4,off:[75,-4],t:["EPOL"]},
+ {iso:40,lat:47.5,lon:14.5,off:[95,18],t:["EWO"]},
+ {iso:300,lat:39.1,lon:22,off:[70,40],t:["GREK"]},
+ {iso:792,lat:39,lon:35,off:[60,4],t:["TUR"]},
+ {iso:376,lat:31,lon:35,off:[-70,30],t:["EIS"]},
+ {iso:682,lat:24,lon:45,off:[-30,58],t:["KSA"]},
+ {iso:784,lat:24,lon:54,off:[30,40],t:["UAE"]},
+ {iso:710,lat:-29,lon:24.7,off:[45,10],t:["EZA"]},
+ {iso:356,lat:22,lon:79,off:[-20,70],t:["INDA"]},
+ {iso:156,lat:35,lon:103,off:[-40,-62],t:["MCHI","FXI","KWEB"]},
+ {iso:344,lat:22.3,lon:114.2,off:[45,32],t:["EWH"]},
+ {iso:158,lat:23.7,lon:121,off:[45,0],t:["EWT"]},
+ {iso:410,lat:36.5,lon:127.9,off:[50,-22],t:["EWY"]},
+ {iso:392,lat:36.2,lon:138.3,off:[40,6],t:["EWJ"]},
+ {iso:608,lat:12.9,lon:122,off:[45,12],t:["EPHE"]},
+ {iso:704,lat:14,lon:108.3,off:[20,46],t:["VNM"]},
+ {iso:764,lat:15.8,lon:101,off:[-75,30],t:["THD"]},
+ {iso:458,lat:4.2,lon:102,off:[-80,46],t:["EWM"]},
+ {iso:702,lat:1.35,lon:103.8,off:[-70,72],t:["EWS"]},
+ {iso:360,lat:-2.5,lon:118,off:[35,58],t:["EIDO"]},
+ {iso:36,lat:-25,lon:134,off:[60,0],t:["EWA"]},
+];
+const MAP={state:"idle",W:1000};
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function ensureMap(){
+  if(MAP.state!=="idle")return MAP.promise;
+  MAP.state="loading";
+  MAP.promise=(async()=>{
+    try{
+      await loadScript("https://cdn.jsdelivr.net/npm/d3-array@3/dist/d3-array.min.js");
+      await loadScript("https://cdn.jsdelivr.net/npm/d3-geo@3/dist/d3-geo.min.js");
+      await loadScript("https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js");
+      const world=await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then(r=>r.json());
+      buildMap(world);MAP.state="ready";
+    }catch(e){console.error(e);MAP.state="error"}
+  })();
+  return MAP.promise;
+}
+function buildMap(world){
+  const W=MAP.W;
+  const proj=d3.geoNaturalEarth1().fitWidth(W,{type:"Sphere"});
+  const pathGen=d3.geoPath(proj);
+  const H=Math.ceil(pathGen.bounds({type:"Sphere"})[1][1]);
+  const y0=Math.floor(proj([0,80])[1]),y1=Math.ceil(proj([0,-57])[1]);
+  const cv=document.createElement("canvas");cv.width=W;cv.height=H;
+  const ctx=cv.getContext("2d",{willReadFrequently:true});
+  const feats=topojson.feature(world,world.objects.countries).features;
+  const p2=d3.geoPath(proj,ctx);
+  ctx.fillStyle="rgb(0,0,255)";ctx.beginPath();feats.forEach(f=>p2(f));ctx.fill();
+  MAPC.forEach((c,k)=>{const f=feats.find(f=>+f.id===c.iso);if(!f)return;ctx.fillStyle=`rgb(${k+1},0,0)`;ctx.beginPath();p2(f);ctx.fill()});
+  const img=ctx.getImageData(0,0,W,H).data;
+  const step=6,dots=[];
+  for(let y=y0+step/2;y<y1;y+=step)for(let x=step/2;x<W;x+=step){
+    const i=(Math.round(y)*W+Math.round(x))*4;
+    if(img[i+3]<200)continue;
+    const r=img[i],b=img[i+2];
+    dots.push([x,y,(b<8&&r>=1&&r<=MAPC.length)?r-1:-1]);
+  }
+  MAP.dots=dots;MAP.y0=y0;MAP.h=y1-y0;
+  MAP.grat=pathGen(d3.geoGraticule10());
+  MAP.pins=MAPC.map(c=>proj([c.lon,c.lat]));
+  // etiket yerleşimi (çakışmaları önleyerek)
+  const cw=106,chh=20,gap=3,placed=[];
+  const hit=(a)=>placed.some(b=>a.x<b.x+b.w+3&&a.x+a.w+3>b.x&&a.y<b.y+b.h+2&&a.y+a.h+2>b.y);
+  MAP.chips=[];
+  MAPC.forEach((c,k)=>{
+    const [px,py]=MAP.pins[k];const [dx,dy]=c.off;const dir=dy<0?-1:1;
+    c.t.forEach((t,j)=>{
+      let x=dx<0?px+dx-cw:px+dx; x=Math.max(2,Math.min(W-cw-2,x));
+      let y=py+dy-chh/2+dir*j*(chh+gap),tries=0;
+      let r={x,y,w:cw,h:chh};
+      while((hit(r)||r.y<y0+2||r.y+chh>y1-2)&&tries<24){tries++;const s=(tries%2?1:-1)*Math.ceil(tries/2)*(chh+gap);r={x,y:Math.max(y0+2,Math.min(y1-chh-2,y+s)),w:cw,h:chh}}
+      placed.push(r);MAP.chips.push({t,k,j,...r,px,py,left:dx<0});
+    });
+  });
+}
+function mapSVG(list){
+  const sc=scaleFor(S.per);
+  const inList=new Set(list.map(e=>e.t));
+  const val=MAPC.map(c=>{const v=c.t.filter(t=>inList.has(t)&&S.byT[t]&&S.byT[t].r[S.per]!=null).map(t=>S.byT[t].r[S.per]);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null});
+  const css=getComputedStyle(document.documentElement);
+  let dots="";
+  for(const [x,y,k] of MAP.dots){
+    if(k>=0&&val[k]!=null)dots+=`<circle cx="${x}" cy="${y}" r="2.15" fill="${heatColor(val[k],sc)}"/>`;
+    else dots+=`<circle cx="${x}" cy="${y}" r="1.55" fill="var(--dot)"/>`;
+  }
+  let lines="",pins="",chips="";
+  MAPC.forEach((c,k)=>{if(val[k]==null)return;const [px,py]=MAP.pins[k];pins+=`<circle cx="${px}" cy="${py}" r="3" fill="${heatColor(val[k],sc)}" stroke="var(--panel)" stroke-width="1.4"/>`});
+  for(const ch of MAP.chips){
+    const e=S.byT[ch.t];if(!e||!inList.has(ch.t))continue;
+    const v=e.r[S.per];const col=heatColor(v,sc);
+    const ex=ch.left?ch.x+ch.w:ch.x,ey=ch.y+ch.h/2;
+    if(ch.j===0||!MAP.chips.find(o=>o.k===ch.k&&o.j===ch.j-1&&inList.has(o.t)))lines+=`<line x1="${ch.px}" y1="${ch.py}" x2="${ex}" y2="${ey}" stroke="var(--muted)" stroke-width=".7" opacity=".65"/>`;
+    const vt=v==null?"—":(v>0?"+":"")+v.toFixed(1)+"%";
+    const vc=v==null?"var(--muted)":v>0?"var(--up)":v<0?"var(--down)":"var(--muted)";
+    chips+=`<g class="mchip" data-t="${ch.t}"><title>${esc(e.name)} · ${S.per} ${vt}</title><rect x="${ch.x}" y="${ch.y}" width="${ch.w}" height="${ch.h}" rx="4" fill="var(--panel)" stroke="${col}" stroke-width="1.4"/><rect x="${ch.x+1}" y="${ch.y+1}" width="4" height="${ch.h-2}" rx="2" fill="${col}"/><text x="${ch.x+9}" y="${ch.y+14}" font-size="10.5" font-weight="700" fill="var(--text)">${e.flag||""} ${ch.t}</text><text x="${ch.x+ch.w-6}" y="${ch.y+14}" font-size="10.5" text-anchor="end" font-family="ui-monospace,Menlo,monospace" fill="${vc}">${vt}</text></g>`;
+  }
+  const lg=[-1,-.5,0,.5,1].map(t=>heatColor(t*sc,sc)).join(",");
+  return `<svg viewBox="0 ${MAP.y0} ${MAP.W} ${MAP.h}" role="img" aria-label="Ülke ETF'leri dünya haritası">
+    <path d="${MAP.grat}" fill="none" stroke="var(--line)" stroke-width=".6" opacity=".7"/>
+    <g>${dots}</g><g>${lines}</g><g>${pins}</g><g>${chips}</g></svg>
+    <div class="maplegend"><span>-${sc}%</span><i style="background:linear-gradient(90deg,${lg})"></i><span>+${sc}%</span><span style="margin-left:8px">· ${S.per} getiri · ülke çipine tıkla → detay</span></div>`;
 }
 
 // ---- detay penceresi ----
